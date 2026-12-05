@@ -1,7 +1,8 @@
 // Package secrets アプリが起動時に読むシークレットの入れ物。
 //
 // 名前は deploy/scripts/seed-secrets.sh と一致させる。
-// EC2 構成 (ADR-007) では cloudflared のトークンは使わない。
+// docs/09 §9 にある cloudflared のトークンは、cloudflared を置かない
+// 今の EC2 構成 (envs/*/main.tf) では作らない。
 //
 // 値は Terraform で持たない（state に平文で残るため）。
 // 作成後に deploy/scripts/seed-secrets.sh で初期値を入れる。

@@ -9,8 +9,8 @@ variable "recovery_window_in_days" {
   default     = 30
 
   validation {
-    condition     = var.recovery_window_in_days == 0 || (var.recovery_window_in_days >= 7 && var.recovery_window_in_days <= 30)
-    error_message = "recovery_window_in_days は 0 か 7〜30 (Secrets Manager の制約)。"
+    condition     = floor(var.recovery_window_in_days) == var.recovery_window_in_days && (var.recovery_window_in_days == 0 || (var.recovery_window_in_days >= 7 && var.recovery_window_in_days <= 30))
+    error_message = "recovery_window_in_days は整数の 0 か 7〜30 (Secrets Manager の制約)。"
   }
 }
 

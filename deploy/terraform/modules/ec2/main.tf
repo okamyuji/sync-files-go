@@ -76,7 +76,7 @@ resource "aws_iam_role_policy_attachment" "cloudwatch_agent" {
   policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
 }
 
-// Secrets Manager 読み取り（5 シークレット）+ S3 backup 書き込み
+// Secrets Manager 読み取り（secret_arns の全件）+ S3 backup 書き込み
 data "aws_iam_policy_document" "app_runtime" {
   statement {
     actions   = ["secretsmanager:GetSecretValue"]

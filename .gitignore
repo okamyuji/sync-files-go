@@ -38,6 +38,10 @@ go.work.sum
 *.crt
 *.p12
 secrets/
+# 値を持たない Terraform モジュール
+!deploy/terraform/modules/secrets/
+deploy/terraform/modules/secrets/*
+!deploy/terraform/modules/secrets/*.tf
 **/credentials.json
 
 # Terraform
